@@ -5,9 +5,9 @@
 //! - the library lives in browser storage (OPFS, or IndexedDB where OPFS can't be written from the
 //!   main thread): catalog journal, presets, view state and prefs are mirrored in memory and
 //!   flushed in the background ([`files`]); imported originals are stored by content hash
-//!   ([`store`]); a new library starts with the procedural demo photos;
+//!   ([`store`]); a new standalone library starts with procedural demo photos; embedded hosts start empty;
 //! - renders run in Web Workers, each a second instance of this module ([`wire`], `workers`), and
-//!   fall back to the main thread (one job per frame) if workers can't start;
+//!   fall back to the main thread (one job per frame) if workers can't start or originals exist only in memory;
 //! - export downloads the file through the browser.
 //!
 //! `?bench` in the URL runs a scripted first-paint / slider-latency measurement and logs it to the

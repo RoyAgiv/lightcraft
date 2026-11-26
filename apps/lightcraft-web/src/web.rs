@@ -539,6 +539,7 @@ impl WebApp {
     /// load the stored UI state, start render workers and the optional benchmark.
     fn new(cc: &eframe::CreationContext<'_>, boot: Boot, chinese_font: Vec<u8>) -> Self {
         let Boot { opts, backend, files, index, lib_dir, bridge, load_error } = boot;
+        let embedded = bridge.is_some();
         let originals = Originals::default();
         let t = perf_now();
         let mut session = Session::new();
@@ -554,7 +555,8 @@ impl WebApp {
         let read_failed = load_error.is_some();
         let opened = match load_error {
             Some(e) => Err(format!("{e}. Nothing was changed in storage")),
-            None => session.open_library_in(stores, true).cloned().map_err(|e| e.to_string()),
+            // Embedded editors start with the host file, never generated demo photos.
+            None => session.open_library_in(stores, !embedded).cloned().map_err(|e| e.to_string()),
         };
         match opened {
             Ok(r) => log::info!(
@@ -580,7 +582,7 @@ impl WebApp {
             }
         }
         // `?bench` never has storage (see `Options::from_url`): it measures the generated demo photos
-        if opts.bench && backend.is_none() && session.catalog.len() == 0 {
+        if opts.bench && !embedded && backend.is_none() && session.catalog.len() == 0 {
             lightcraft_engine::demo::load(&mut session);
         }
         if backend.is_some() {
@@ -608,11 +610,24 @@ impl WebApp {
             app.ui = ui;
         }
         app.ui = app.ui.sanitized();
+        if embedded {
+            // The host owns onboarding. Keep storage/error/security dialogs intact;
+            // only the native welcome/What's New modal must not intercept its first file.
+            app.ui.seen_version = Some(env!("CARGO_PKG_VERSION").to_string());
+        }
         app.library_problem = problem;
-        let n = opts.workers.unwrap_or_else(|| {
-            let cores = window().map_or(1, |w| w.navigator().hardware_concurrency() as usize);
-            cores.saturating_sub(1).clamp(1, 4)
-        });
+        // Render workers read originals from persistent browser storage. Memory-only
+        // libraries keep the bytes in this instance's Originals hooks, so use the
+        // existing inline renderer instead of dispatching jobs with no source bytes.
+        // The explicit standalone benchmark still renders its procedural demos.
+        let n = if backend.is_none() && (embedded || !opts.bench) {
+            0
+        } else {
+            opts.workers.unwrap_or_else(|| {
+                let cores = window().map_or(1, |w| w.navigator().hardware_concurrency() as usize);
+                cores.saturating_sub(1).clamp(1, 4)
+            })
+        };
         let cache = app.session.media.rendered.clone();
         let workers = (n > 0).then(|| {
             Workers::start(

@@ -1,14 +1,6 @@
-<p align="center">
-  <a href="https://getartcraft.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/artcraft-logo-white.svg">
-      <img alt="ArtCraft" src="docs/brand/artcraft-logo.svg" width="200">
-    </picture>
-  </a>
-</p>
+<p align="center"><b>HYDE OS edition</b>, based on LightCraft by the ArtCraft team. Independently maintained; upstream licenses, copyright and contributor credits are preserved.</p>
 
-
-<h1 align="center">LightCraft</h1>
+<h1 align="center">LightCraft — HYDE OS edition</h1>
 
 <h3 align="center">Your photos. Your pixels. Your machine.</h3>
 
@@ -610,10 +602,7 @@ ArtCraft 团队的商标，不在本许可范围内。它们只能在未修改�
 本仓库和 LightCraft 的一部分，按 [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt) 使用。
 分支和修改版本必须移除它们。
 
-<p align="center">
-  <a href="https://getartcraft.com/"><img alt="ArtCraft" src="docs/brand/artcraft-mark.svg" width="28"></a><br>
-  <sub>由 <a href="https://getartcraft.com/">ArtCraft</a> 团队和社区制作。</sub>
-</p>
+
 
 ## Star history
 

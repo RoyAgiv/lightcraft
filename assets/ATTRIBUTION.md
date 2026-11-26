@@ -56,3 +56,5 @@ Notes
   [storytold/craft-fonts](https://github.com/storytold/craft-fonts), with their licences and attribution in its
   `ATTRIBUTION.md`, and are embedded only in builds made with the optional `CRAFT_FONTS_DIR` build input (all official
   releases). Never commit font files here; add new fonts to craft-fonts.
+
+The eight restricted ArtCraft graphics formerly under `docs/brand/` are omitted from this HYDE OS edition. The upstream brand terms and all open asset notices remain; the open application icon is unchanged.
